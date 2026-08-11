@@ -1,0 +1,2 @@
+const express = require('express'); const router = express.Router(); const controller = require('../controllers/notificationController'); const { protect, authorize } = require('../middleware/authMiddleware');
+router.use(protect); router.get('/', controller.getNotifications); router.post('/', authorize('admin'), controller.createNotification); router.patch('/read-all', controller.markAllRead); router.patch('/:id/read', controller.markRead); module.exports = router;

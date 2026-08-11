@@ -1,0 +1,6 @@
+◇ injected env (6) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+✅ MongoDB connected: 127.0.0.1
+✅ Employee sync completed: 3 user(s) processed (0 created, 0 updated, 3 skipped)
+🚀 YashBiz Marketing Server is running on port 5000
+📍 http://localhost:5000
+🌐 Environment: development

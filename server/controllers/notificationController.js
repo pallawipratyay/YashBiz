@@ -1,0 +1,7 @@
+const Notification = require('../models/Notification');
+const { createError } = require('../utils/errorHelper');
+const getNotifications = async (req, res, next) => { try { const notifications = await Notification.find({ recipient: req.user._id }).sort({ createdAt: -1 }).limit(100); const unreadCount = notifications.filter((item) => !item.readAt).length; res.json({ status: 'success', data: { notifications, unreadCount } }); } catch (error) { next(error); } };
+const markRead = async (req, res, next) => { try { const notification = await Notification.findOneAndUpdate({ _id: req.params.id, recipient: req.user._id }, { readAt: new Date() }, { new: true }); if (!notification) return next(createError(404, 'Notification not found')); res.json({ status: 'success', data: { notification } }); } catch (error) { next(error); } };
+const markAllRead = async (req, res, next) => { try { await Notification.updateMany({ recipient: req.user._id, readAt: null }, { readAt: new Date() }); res.json({ status: 'success', message: 'Notifications marked as read', data: {} }); } catch (error) { next(error); } };
+const createNotification = async (req, res, next) => { try { const notification = await Notification.create(req.body); res.status(201).json({ status: 'success', data: { notification } }); } catch (error) { next(error); } };
+module.exports = { getNotifications, markRead, markAllRead, createNotification };

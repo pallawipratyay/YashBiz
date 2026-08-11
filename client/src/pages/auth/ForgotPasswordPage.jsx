@@ -1,0 +1,6 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import AuthInput from '../../components/auth/AuthInput';
+import AuthCard from './AuthCard';
+
+export default function ForgotPasswordPage() { const [email, setEmail] = useState(''); const [error, setError] = useState(''); const [submitted, setSubmitted] = useState(false); const submit = (event) => { event.preventDefault(); if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Enter a valid email address.'); setError(''); setSubmitted(true); }; return <AuthCard title="Reset your password" subtitle="Enter your work email and we’ll send reset instructions when the API is connected." footer={<Link to="/login" className="font-bold text-blue-700 hover:underline">Back to sign in</Link>}><form onSubmit={submit} className="mt-7 space-y-5"><AuthInput label="Work email" type="email" placeholder="you@company.com" value={email} onChange={(event) => setEmail(event.target.value)} error={error} />{submitted && <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">Your reset request is ready to send once the API is connected.</p>}<button className="w-full rounded-xl bg-blue-700 py-3 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800">Send reset instructions</button></form></AuthCard>; }
